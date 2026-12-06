@@ -325,7 +325,7 @@ const HANDLES = [
 // ── PRICING
 const PRICING = {
   // Material handled per-decor (cena Kronospan zł/m² na pozycji)
-  sheetPrice:     275,        // zł / arkusz płyty 18 mm 2800×2070 — stała, niezależnie od dekoru
+  sheetPrice:     375,        // zł / arkusz płyty 18 mm 2800×2070 — stała, niezależnie od dekoru
   hdfSheetPrice:  100,        // zł / arkusz HDF
   packaging:      200,        // zł — kartony do zapakowania
   marginRate:    0.10,        // 10% marży i podatków od całości

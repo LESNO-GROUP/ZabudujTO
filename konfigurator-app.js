@@ -412,7 +412,7 @@ function priceBreakdown(){
   const mdf_m2 = cut.mdfSqm || 0;
   const mdfCost = mdf_m2 * MDF_PRICE;
   // płyta: stała cena za arkusz (niezależnie od dekoru), pełne arkusze z rozkroju
-  const plateCost = nest.sheets * (PRICING.sheetPrice || 275);
+  const plateCost = nest.sheets * (PRICING.sheetPrice || 375);
   // HDF: pełne arkusze z rozkroju pleców
   const hdfPieces = cut.pieces.filter(p=>p.kind==='hdf');
   const hdfSheets = hdfPieces.length ? nestSheets(hdfPieces, false).sheets : 0;
@@ -3705,7 +3705,7 @@ function buildSpecHTML(refNo){
   ${TR('Akcesoria', fmtZL(p.sections_inserts + p.hardware))}
   ${TR('Pakowanie (kartony)', fmtZL(p.packaging||0))}
   ${TR('Marża i podatki (10%)', fmtZL(p.margin||0))}
-  ${TR('W tym materiał', 'Płyta: '+(p.plate_sheets||0)+' ark. × 275 zł = '+fmtZL(p.plate_cost||0)+' · HDF: '+(p.hdf_sheets||0)+' ark. × 100 zł = '+fmtZL(p.hdf_cost||0)+(p.mdf_cost?' · MDF: '+fmtZL(p.mdf_cost):'')+' · cięcie '+fmtZL(p.cutting)+' · obrzeże '+fmtZL(p.edging))}
+  ${TR('W tym materiał', 'Płyta: '+(p.plate_sheets||0)+' ark. × '+(PRICING.sheetPrice||375)+' zł = '+fmtZL(p.plate_cost||0)+' · HDF: '+(p.hdf_sheets||0)+' ark. × 100 zł = '+fmtZL(p.hdf_cost||0)+(p.mdf_cost?' · MDF: '+fmtZL(p.mdf_cost):'')+' · cięcie '+fmtZL(p.cutting)+' · obrzeże '+fmtZL(p.edging))}
   ${TR('Zużycie płyty', p.board_m2.toFixed(2).replace('.',',') + ' m²')}
   ${(p.sheets&&p.sheets.length) ? TR('Arkusze (rozkrój)', p.sheets.map(g=>g.decor+': <strong>'+g.sheets+' ark.</strong> · wykorzystanie '+g.usage_pct+'%'+(g.grain?' · słoje pilnowane':'')).join('<br>')) : ''}
   ${(p.warnings&&p.warnings.length) ? TR('Uwagi do projektu', '<span style="color:#a8552f">'+p.warnings.join('<br>')+'</span>') : ''}
